@@ -1,0 +1,37 @@
+[project]
+name = "snn-redux"
+version = "0.1.0"
+description = "Reduced-precision models of spiking neural networks"
+readme = "README.md"
+authors = [
+    { name = "Jordan M. R. Fox", email = "jordanmrfox@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "snntorch>=1.0.0",
+    "torch>=2.11.0",
+    "torchvision>=0.26.0",
+    "tqdm>=4.66.5",
+]
+
+[project.scripts]
+snn-redux = "snn_redux:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+torchvision = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
